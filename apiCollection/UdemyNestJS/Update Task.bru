@@ -1,0 +1,17 @@
+meta {
+  name: Update Task
+  type: http
+  seq: 6
+}
+
+patch {
+  url: http://localhost:3000/tasks/f879aeed-7beb-4c78-ab2c-a14b1f3a3f70/status
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "status": "IN_PROGRESS"
+  }
+}
