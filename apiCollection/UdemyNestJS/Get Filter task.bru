@@ -5,11 +5,15 @@ meta {
 }
 
 get {
-  url: http://localhost:3000/tasks?search=s
+  url: http://localhost:3000/tasks?search=new
   body: none
-  auth: inherit
+  auth: bearer
 }
 
 params:query {
-  search: s
+  search: new
+}
+
+auth:bearer {
+  token: {{auth}}
 }

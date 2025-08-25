@@ -10,24 +10,25 @@ import { Injectable, InternalServerErrorException, Logger } from "@nestjs/common
 export class TasksRepository extends Repository<Task> {
     // private logger = new Logger('TasksRepository')
 
-    async getTasks(filterDto: GetTaskFilterDto, user: User) : Promise<Task[]>{
+    async getTasks(filterDto: GetTaskFilterDto | null, user: User) : Promise<Task[]>{
         const logger = new Logger()
 
-
-        const {status, search } = filterDto
         const query = this.createQueryBuilder('task');
-        query.where({ user })
 
-        if(status) {
-            query.andWhere('task.status = :status', { status })
-        }
+        if(filterDto) {
+            const {status, search } = filterDto
+            query.where({ user })
 
-        if(search) {
-            query.andWhere(
-                '(LOWER(task.title) LIKE LOWER(:search) OR LOWER(task.description) LIKE LOWER(:search))',
-                { search: `%${search}%`}
-            )
+            if(status) {
+                query.andWhere('task.status = :status', { status })
+            }
 
+            if(search) {
+                query.andWhere(
+                    '(LOWER(task.title) LIKE LOWER(:search) OR LOWER(task.description) LIKE LOWER(:search))',
+                    { search: `%${search}%`}
+                )
+            }
         }
 
         try{

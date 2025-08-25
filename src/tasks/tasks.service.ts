@@ -14,7 +14,7 @@ export class TasksService {
         private taskRepository: TasksRepository
     ) {}
 
-    getTasks(filterDto: GetTaskFilterDto, user: User): Promise<Task[]> {
+    getTasks(filterDto: GetTaskFilterDto | null, user: User): Promise<Task[]> {
         return this.taskRepository.getTasks(filterDto, user)
     }
 
